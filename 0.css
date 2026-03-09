@@ -1,0 +1,62 @@
+/* 全局背景色,background:背景背景属性,color:文字颜色属性
+第三行字体：ff+T。第四行字体大小：fz18+T*/
+html, body {
+    background: rgb(47, 59, 79);
+    color: white;
+    font-family: 'JetBrains mono';
+    font-size: 18px;
+}
+
+/*a标签设为白色，第二行是删除下划线：td+T 
+第三行设置页边距，p5px10px或p5px10+T，上下边距加5像素，左右边距加10像素*/
+a{
+    color: white;
+    text-decoration: none;
+    padding: 5px 10px;
+}
+
+/*当鼠标指针悬停在链接（<a>）上时，给文字添加下划线:tdu+T*/
+a:hover{
+    text-decoration: underline;
+}
+
+/*让列表紧贴父容器边缘，消除默认的空白缩进，是制作标准横向导航栏的必备步骤*/
+ul{
+    padding: 0px;
+}
+
+/*把列表项（<li>）从默认的 “换行显示” 改成 “横向并排显示”。*/
+li{
+    display: inline;
+}
+
+/*搜索框容器。第一行：给搜索框整个容器设置 上外边距，mt200+T。
+第二行：让搜索框内部的子元素（Logo、input） 水平居中，ta:c+T*/
+.search{
+    margin-top: 200px;
+    text-align: center;
+}
+
+/*Logo 样式。第一行，设置 Logo 文字大小为 60px，fz60+T。
+第二行，把 Logo 从默认的 “inline” 变成 “块级元素”，db+T。
+第三行，给 Logo 设置 下外边距，mb40+T*/
+.logo{
+    font-size: 60px;
+    display: block;
+    margin-bottom: 40px;
+}
+
+/*输入框。第一行，强制输入框的宽度 stretched 为 500 像素，w500+T。
+第二行，上下内边距 15px，左右内边距 20px，p15px20或p15px20px+T。
+第三行，把输入框的四个直角切成 10 像素的弧度，bdrs10+T。
+第四行，取消高亮这是修复视觉 Bug 的关键，ol:none+T。
+第五行，把输入框内的文字大小设为 18px，fz18+T。
+第六行，设置输入框内的默认文字颜色为 浅灰色（#888），c#888+T*/
+input{
+    width: 500px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    outline: none;
+    font-size: 18px;
+    color: #888;
+}

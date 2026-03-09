@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emmet</title>
+    <link rel="stylesheet" href="/huoweb/0.css">
+    <style>
+        /* 背景图样式 */
+        body {
+            margin: 0;
+            padding: 20px;
+            background: url("background.jpg") no-repeat center center fixed !important;
+            background-size: cover !important;
+            min-height: 100vh;
+            font-family: "Microsoft YaHei", sans-serif;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            z-index: -1;
+        }
+
+        /* 搜索区域和确认按钮 */
+        .search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .search input {
+            padding: 8px 12px;
+            font-size: 16px;
+            border: 2px solid #4299e1;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .confirm-btn {
+            padding: 8px 20px;
+            font-size: 16px;
+            background-color: #4299e1;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .confirm-btn:hover {
+            background-color: #3182ce;
+        }
+
+        /* 弹窗样式（修复输入框突出问题） */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            overflow: hidden; /* 修复输入框突出 */
+        }
+
+        .modal h3 {
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .modal p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .modal input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-sizing: border-box; /* 确保输入框不超出容器 */
+        }
+
+        .modal-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: #48bb78;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #e53e3e;
+            color: white;
+        }
+
+        .btn-accent {
+            background-color: #ed8936;
+            color: white;
+        }
+
+        .btn-close {
+            background-color: #718096;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- 原有导航栏 -->
+    <ul class="header">
+        <li><a href="1.html" class="link">一键认识我</a></li>
+        <li><a href="2.html" class="link">碎片记忆存证</a></li>
+        <li><a href="#" class="link">人生地图打卡点</a></li>
+    </ul>
+
+    <!-- 原有搜索区域 + 确认按钮 -->
+    <div class="search">
+        <div class="logo">Logo</div>
+        <input type="text" id="gameInput" placeholder="游戏已就位✨就差一个你啦✦请输入yes">
+        <button class="confirm-btn" id="confirmBtn">确认</button>
+    </div>
+
+    <!-- 游戏弹窗容器 -->
+    <div class="modal" id="gameModal">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script>
+        const gameInput = document.getElementById('gameInput');
+        const confirmBtn = document.getElementById('confirmBtn');
+        const gameModal = document.getElementById('gameModal');
+        const modalContent = document.getElementById('modalContent');
+
+        confirmBtn.addEventListener('click', checkInput);
+        gameInput.addEventListener('keydown', (e) => e.key === 'Enter' && checkInput());
+
+        // 检查输入，显示游戏选择菜单
+        function checkInput() {
+            if (gameInput.value.trim().toLowerCase() === 'yes') {
+                gameInput.value = '';
+                showGameMenu();
+                gameModal.style.display = 'flex';
+            } else {
+                alert('请输入 "yes" 开启小游戏～');
+            }
+        }
+
+        // 游戏选择菜单
+        function showGameMenu() {
+            modalContent.innerHTML = `
+                <h3>🎮 选择你的游戏</h3>
+                <p>准备好了吗？来挑战一下吧！</p>
+                <div class="modal-btns">
+                    <button class="modal-btn btn-primary" onclick="showGuessGame()">🔢 数字猜谜挑战</button>
+                    <button class="modal-btn btn-secondary" onclick="showAdventureGame()">🗺️ 人生小冒险</button>
+                    <button class="modal-btn btn-accent" onclick="showWitchGame()">⚗️ 女巫的毒药</button>
+                </div>
+                <button class="modal-btn btn-close" style="margin-top:15px" onclick="closeModal()">取消</button>
+            `;
+        }
+
+        // 游戏1：数字猜谜挑战
+        function showGuessGame() {
+            const target = Math.floor(Math.random() * 10) + 1;
+            modalContent.innerHTML = `
+                <h3>🎮 数字猜谜挑战</h3>
+                <p>我想了1-10之间的一个数字，猜猜是多少？</p>
+                <input type="number" id="guessNum" min="1" max="10" placeholder="输入答案">
+                <div class="modal-btns">
+                    <button class="modal-btn btn-primary" onclick="checkGuess(${target})">提交</button>
+                    <button class="modal-btn btn-close" onclick="showGameMenu()">返回选择</button>
+                </div>
+            `;
+        }
+
+        function checkGuess(target) {
+            const val = parseInt(document.getElementById('guessNum').value);
+            if (isNaN(val) || val < 1 || val > 10) {
+                alert('请输入1-10的有效数字！');
+                return;
+            }
+            if (val === target) {
+                alert('🎉 恭喜！猜对啦～');
+                closeModal();
+            } else {
+                alert(val < target ? '📈 猜小了哦～' : '📉 猜大了哦～');
+            }
+        }
+
+        // 游戏2：人生小冒险
+        function showAdventureGame() {
+            modalContent.innerHTML = `
+                <h3>🗺️ 人生小冒险</h3>
+                <p>森林里有两扇门，你选哪一个？</p>
+                <div class="modal-btns">
+                    <button class="modal-btn btn-primary" onclick="choice('green')">🟢 绿光门</button>
+                    <button class="modal-btn btn-secondary" onclick="choice('red')">🔴 红光门</button>
+                </div>
+                <button class="modal-btn btn-close" style="margin-top:15px" onclick="showGameMenu()">返回选择</button>
+            `;
+        }
+
+        function choice(type) {
+            alert(type === 'green' 
+                ? '✨ 进入精灵花园，收获幸运星！' 
+                : '🔥 进入宝藏库，获得勇气勋章！');
+            closeModal();
+        }
+
+        // 游戏3：女巫的毒药
+        function showWitchGame() {
+            const poison = Math.floor(Math.random() * 3) + 1; // 1-3号杯子里有毒
+            modalContent.innerHTML = `
+                <h3>⚗️ 女巫的毒药</h3>
+                <p>女巫在3杯魔药里下了毒，选一杯喝下，看看你的命运！</p>
+                <div class="modal-btns">
+                    <button class="modal-btn btn-primary" onclick="drinkPotion(1, ${poison})">🥤 1号魔药</button>
+                    <button class="modal-btn btn-secondary" onclick="drinkPotion(2, ${poison})">🥤 2号魔药</button>
+                    <button class="modal-btn btn-accent" onclick="drinkPotion(3, ${poison})">🥤 3号魔药</button>
+                </div>
+                <button class="modal-btn btn-close" style="margin-top:15px" onclick="showGameMenu()">返回选择</button>
+            `;
+        }
+
+        function drinkPotion(choice, poison) {
+            if (choice === poison) {
+                alert('💀 你喝下了女巫的毒药，陷入了沉睡...');
+            } else {
+                alert('🍀 幸运儿！你喝下的是治愈药水，获得了女巫的祝福！');
+            }
+            closeModal();
+        }
+
+        // 关闭弹窗
+        function closeModal() {
+            gameModal.style.display = 'none';
+            modalContent.innerHTML = '';
+        }
+    </script>
+</body>
+</html>

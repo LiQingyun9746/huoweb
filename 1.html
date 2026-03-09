@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 网页标题改为「一键认识我」 -->
+    <title>一键认识我</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 背景图配置为同文件夹下的background.jpg */
+        body {
+            background: url("background.jpg") no-repeat center center fixed; 
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            z-index: -1;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.9);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .avatar-section {
+            background: linear-gradient(120deg, rgba(132, 250, 176, 0.8), rgba(143, 211, 244, 0.8));
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 8px solid white;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-section {
+            padding: 40px;
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .name::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #8fd3f4;
+            margin: 10px auto 0;
+            border-radius: 3px;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .info-label {
+            width: 80px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: #333;
+            flex: 1;
+        }
+
+        .hobby-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hobby-tag {
+            background: #e8f4f8;
+            color: #4299e1;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 480px) {
+            .profile-card {
+                max-width: 100%;
+            }
+
+            .avatar {
+                width: 120px;
+                height: 120px;
+            }
+
+            .info-section {
+                padding: 20px;
+            }
+
+            .name {
+                font-size: 24px;
+            }
+
+            .info-item {
+                font-size: 16px;
+            }
+            /* 手机端返回按钮适配 */
+            .back-btn {
+                font-size: 18px !important;
+                padding: 8px 15px !important;
+            }
+        }
+
+        /* 返回主页按钮样式（右上角+大字体） */
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 10px 20px;
+            background: linear-gradient(120deg, rgba(132, 250, 176, 0.8), rgba(143, 211, 244, 0.8));
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(143, 211, 244, 0.3);
+            transition: transform 0.3s ease;
+            z-index: 99;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(143, 211, 244, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- 返主页按钮（右上角） -->
+    <a href="0.html" class="back-btn">返回主页</a>
+
+    <div class="profile-card">
+        <div class="avatar-section">
+            <img src="headshot.jpg" alt="个人大头照" class="avatar">
+        </div>
+
+        <!-- 信息区域 -->
+        <div class="info-section">
+            <h1 class="name">霍东华</h1>
+
+            <ul class="info-list">
+                <li class="info-item">
+                    <span class="info-label">性别：</span>
+                    <span class="info-value">追风少年</span>
+                </li>
+                <li class="info-item">
+                    <span class="info-label">年龄：</span>
+                    <span class="info-value">22</span>
+                </li>
+                <li class="info-item">
+                    <span class="info-label">爱好：</span>
+                    <div class="info-value hobby-tags">
+                        <span class="hobby-tag">【球场模式】投篮命中；【游戏模式】五杀到手。无缝切换，绝不卡顿。</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
